@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fieldwork Studio
 
-## Getting Started
+A Next.js website with a small password-protected page editor backed by Neon Postgres.
 
-First, run the development server:
+## Set up the database
+
+1. Create a Neon project and copy its pooled connection string.
+2. In Neon SQL Editor, run the SQL in [`db/schema.sql`](./db/schema.sql) once.
+3. Copy `.env.example` to `.env.local` and set:
+   - `DATABASE_URL` to the Neon connection string.
+   - `CMS_ADMIN_PASSWORD` to a strong, unique password.
+   - `CMS_SESSION_SECRET` to a random secret. Generate a strong one with `openssl rand -hex 32`.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000/admin](http://localhost:3000/admin) to sign in and edit the Home, About, Services, Journal, and Contact pages. Use **Publish** on a page to save it to Neon and make the changes live.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The site uses the sample copy in `app/content/pages.ts` for any page that has not been saved in the database yet.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Add the same three environment variables to your hosting provider. The Neon database remains the persistent content store across deployments.
